@@ -17,7 +17,7 @@ dotnet add package Pepegov.UnitOfWork.EntityFramework
 
 Browse the [Pepegov.UnitOfWork](https://www.nuget.org/packages?q=Pepegov.UnitOfWork&frameworks=&tfms=&packagetype=&prerel=true&sortby=relevance) to see the available sinks, extensions and related third-party packages.
 
-# Setup
+## Setup
 
 Types are in the Pepegov.UnitOfWork namespace
 ```C#
@@ -60,4 +60,31 @@ To work with data, pull the repository object from the current instance
 var personRepository = entityFrameworkInstance.GetRepository<Person>();
 personRepository.Insert(new Person() {Name = "My name"});
 entityFrameworkInstance.SaveChanges();
+```
+
+## Transaction
+
+UnitOfWorkInstance has methods for transaction:
+ - BeginTransaction - creating and/or starting a transaction
+ - CommitTransaction - Commit of the last transaction
+ - RollbackTransaction - Rollback of the last transaction
+
+```C#
+entityFrameworkInstance.BeginTransaction();
+var personRepository = entityFrameworkInstance.GetRepository<Person>();
+
+var id = Guid.NewGuid();
+personRepository.Insert(new Person() { Id = id, Name = "My name" });
+
+try
+{
+    //same id has throw exception
+    personRepository.Insert(new Person() { Id = id, Name = "My name" });
+}
+catch (Exception)
+{
+    entityFrameworkInstance.RollbackTransaction();
+}
+
+entityFrameworkInstance.CommitTransaction();
 ```
