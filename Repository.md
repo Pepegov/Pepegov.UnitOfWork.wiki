@@ -24,3 +24,4 @@ IRepositoryLinq - implements LINQ methods such as:
  - Average
  - Sum
 
+In addition to interfaces for the logic of working with entities, there is an IRepositoryFactory interface, which is needed to indicate that the IUnitOfWorkInstance instance can return repositories
