@@ -5,6 +5,7 @@ You can get the repository using the GetRepository<TEntity> method from any inst
 ```C#
 var yourRepository = unitOfWorkInstance.GetRepository<your Entity>();
 ```
+All repositories have a single context, which makes it easier to set transactions
 
 # Interfaces
 
