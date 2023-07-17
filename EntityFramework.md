@@ -35,9 +35,37 @@ services.AddUnitOfWork(x =>
 });
 ```
 
-Now you can pull the UnitOfWork Manager from the di container, where the IUnitOfWorkEntityFrameworkInstance instance is located
+Now you can pull the UnitOfWork Manager from the di container, where the IUnitOfWorkEntityFrameworkInstance instance is located.
 
 ```C#
 var unitOfWorkManager = provider.GetService<IUnitOfWorkManager>()!;
 var entityFrameworkInstance = unitOfWorkManager.GetInstance<IUnitOfWorkEntityFrameworkInstance>();
+```
+
+# Tracking
+
+EntityFramework has the functionality of tracking entity changes, so UnitOfWork EntityFramework Instance implements the IUnitOfWorkTrackingInstance interface that adds the SaveChanges and SaveChangesAsync methods.
+
+```C#
+var personRepository = entityFrameworkInstance.GetRepository<Person>();
+
+//To enable tracking for a specific entity, specify the "disableTracking" parameter as true.
+var trackingEntity = personRepository.GetFirstOrDefault(predicate: x => x.Id == id, disableTracking: false);
+
+if (trackingEntity != null)
+    trackingEntity.LastName += "Tracking";
+
+entityFrameworkInstance.SaveChanges();
+```
+
+If you are not going to use the SaveChanges or SaveChangesAsync methods, then do not return entities with tracking, because this slows down the application.
+
+```C#
+var unstackingEntity = personRepository.GetFirstOrDefault(predicate: x => x.Id == id);
+```
+
+You can also turn off auto detect changes using the SetAutoDetectChanges method.
+
+```C#
+entityFrameworkInstance.SetAutoDetectChanges(false);
 ```
