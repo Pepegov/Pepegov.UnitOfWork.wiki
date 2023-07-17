@@ -1,4 +1,6 @@
-# Configuration
+# EntityFramework
+
+## Configuration
 
 Add the Pepegov.UnitOfWork.EntityFramework package to the project.
 
@@ -42,7 +44,7 @@ var unitOfWorkManager = provider.GetService<IUnitOfWorkManager>()!;
 var entityFrameworkInstance = unitOfWorkManager.GetInstance<IUnitOfWorkEntityFrameworkInstance>();
 ```
 
-# Tracking
+## Tracking
 
 EntityFramework has the functionality of tracking entity changes, so UnitOfWork EntityFramework Instance implements the IUnitOfWorkTrackingInstance interface that adds the SaveChanges and SaveChangesAsync methods.
 
