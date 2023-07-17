@@ -1,6 +1,6 @@
 # Configuration
 
-Pepegov.Unit Of Work.EntityFramework use DbContext from Microsoft.EntityFrameworkCore. Create and configure the database context.
+Pepegov.UnitOfWork.EntityFramework use DbContext from Microsoft.EntityFrameworkCore. Create and configure the database context.
 
 ```C#
 public class ApplicationDbContext : DbContext
