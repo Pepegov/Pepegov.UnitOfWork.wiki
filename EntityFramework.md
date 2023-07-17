@@ -1,5 +1,11 @@
 # Configuration
 
+Add the Pepegov.UnitOfWork.EntityFramework package to the project.
+
+```bash
+$ dotnet add package Pepegov.UnitOfWork.EntityFramework
+```
+
 Pepegov.UnitOfWork.EntityFramework use DbContext from Microsoft.EntityFrameworkCore. Create and configure the database context.
 
 ```C#
