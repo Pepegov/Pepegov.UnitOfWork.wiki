@@ -1,0 +1,26 @@
+The project implements the repository pattern. This allows you not to write an implementation for each entity, but to use a ready-made approach
+
+You can get the repository using the GetRepository<TEntity> method from any instance of the provider implementing IRepositoryFactory
+
+```C#
+var yourRepository = unitOfWorkInstance.GetRepository<your Entity>();
+```
+
+# Interfaces
+
+IRepository - implements standard CRUD operations such as:
+ - Find (by primary keys)
+ - Insert
+ - Update
+ - Delete
+
+IRepositoryLinq - implements LINQ methods such as:
+ - GetFirstOrDefault
+ - GetAll
+ - Count
+ - Exist
+ - Min
+ - Max
+ - Average
+ - Sum
+
