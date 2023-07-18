@@ -103,7 +103,7 @@ Configure your context in one of the following ways:
     }
 }
 ```
-- Action<Setting>
+- Action\<Settings\>
 ```C#
 services.AddUnitOfWork(x =>
 {
