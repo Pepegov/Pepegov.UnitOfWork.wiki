@@ -73,3 +73,33 @@ entityFrameworkInstance.SetAutoDetectChanges(false);
 ```
 
 # MongoDb
+
+## Configuration
+
+Add the Pepegov.UnitOfWork.MongoDb package to the project.
+
+```bash
+$ dotnet add package Pepegov.UnitOfWork.MongoDb
+```
+
+Configure your context in one of the following ways:
+
+- appsettings.json 
+```json
+{
+    "DatabaseSettings": {
+        "ConnectionString": "mongodb://localhost:27017/?readPreference=primary&ssl=false&directConnection=true",
+        "Credential": {
+            "Login": "root",
+            "Password": "qweQWE123"
+        },
+        "ApplicationName": "unitofwork_mongodb_example",
+        "ReplicaSetName": "rs0",
+        "DatabaseName": "MyDatabase",
+        "Hosts": [ "localhost" ],
+        "MongoDbPort": 27017,
+        "VerboseLogging": false,
+        "DirectConnection": true
+    }
+}
+```
