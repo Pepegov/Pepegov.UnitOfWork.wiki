@@ -103,3 +103,23 @@ Configure your context in one of the following ways:
     }
 }
 ```
+- Action<Setting>
+```C#
+services.AddUnitOfWork(x =>
+{
+    x.UsingMongoDb((context, configurator) =>
+    {
+        configurator.DatabaseContext(settings =>
+        {
+            //settings.ConnectionString = "mongodb://localhost:27017/?readPreference=primary&ssl=false&directConnection=true";
+            settings.Credential = new CredentialSettings("root", "qweQWE123");
+            settings.ApplicationName = "Pepegov.UnitOfWork.MongoDb.Test";
+            settings.DatabaseName = "pepegov_unitofwork_mongoDb_test";
+            settings.Hosts = new[] { "localhost" };
+            settings.MongoDbPort = 27017;
+            settings.VerboseLogging = true;
+            settings.DirectConnection = true;
+        });
+    });
+});
+```
