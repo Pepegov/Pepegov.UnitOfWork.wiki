@@ -71,3 +71,5 @@ You can also turn off auto detect changes using the SetAutoDetectChanges method.
 ```C#
 entityFrameworkInstance.SetAutoDetectChanges(false);
 ```
+
+# MongoDb
