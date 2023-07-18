@@ -78,6 +78,8 @@ entityFrameworkInstance.SetAutoDetectChanges(false);
 
 Add the Pepegov.UnitOfWork.MongoDb package to the project.
 
+**If you have written a value in the ConnectionString field, then the other fields are not taken into account**
+
 ```bash
 $ dotnet add package Pepegov.UnitOfWork.MongoDb
 ```
@@ -123,3 +125,14 @@ services.AddUnitOfWork(x =>
     });
 });
 ```
+
+## Transaction
+
+The usual Mongо database in standalone mode does not support transactions. To enable transaction support, use replicas for Mongo databases.
+
+- Configure MongoDb ReplicaSet. You can use this [docker-compose](https://github.com/Pepegov/DockerComposeFiles/blob/master/src/mongo/replicaSet/docker-compose.yml).
+- After deploying the databases, you need to connect them to a replica. Use this [query](https://github.com/Pepegov/DockerComposeFiles/blob/master/src/mongo/replicaSet/setting-up-replica-set.nosql).
+- Add the "ReplicaSetName" setting to your configuration. In the example, the ReplicaSetName = "rs0'.
+
+
+
